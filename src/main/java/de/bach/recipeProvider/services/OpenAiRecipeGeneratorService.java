@@ -55,7 +55,7 @@ public class OpenAiRecipeGeneratorService {
         // Send prompt to OpenAI
         ChatCompletionCreateParams params =
                 ChatCompletionCreateParams.builder()
-                        .model("gpt-4.1")
+                        .model("gpt-6-luna")
                         .addUserMessage(prompt)
                         .build();
 
@@ -111,8 +111,8 @@ public class OpenAiRecipeGeneratorService {
     private String generateImage(String recipeTitle) {
         ImagesResponse image = client.images().generate(
                 ImageGenerateParams.builder()
-                        .model("gpt-image-1")
-                        .prompt(recipeTitle+", low quality 256x256 food image")
+                        .model("gpt-image-2.6-flare")
+                        .prompt(recipeTitle)
                         .build());
         String base64 = image.data().get(0).b64Json().get();
         return base64;
