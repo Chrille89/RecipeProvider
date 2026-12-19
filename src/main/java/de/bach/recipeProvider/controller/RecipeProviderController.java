@@ -39,8 +39,10 @@ public class RecipeProviderController implements RecipesApi {
         this.openAiRecipeGeneratorService = openAiRecipeGeneratorService;
         this.recipesRepository = recipesRepository;
         List<Recipe> recipes = this.recipesRepository.findAll();
-        firstRecipe = RecipeMapper.toRecipeReadDto(recipes.get(0));
-        secondRecipe = RecipeMapper.toRecipeReadDto(recipes.get(1));
+        if(recipes.size() == 2) {
+            firstRecipe = RecipeMapper.toRecipeReadDto(recipes.get(0));
+            secondRecipe = RecipeMapper.toRecipeReadDto(recipes.get(1));
+        }
     }
 
     @GetMapping(path = "/test", produces = "application/json")
@@ -76,7 +78,10 @@ public class RecipeProviderController implements RecipesApi {
 
     @Override
     public ResponseEntity<RecipeReadDto> deleteRecipeById(String id) {
-        Recipe recipe = this.recipesRepository.findById(new ObjectId(id)).get();
+        Recipe recipe = this.recipesRepository.findById(new ObjectId(id)).orElse(null);
+        if (recipe == null) {
+            return ResponseEntity.notFound().build();
+        }
         this.recipesRepository.deleteById(new ObjectId(id));
         return ResponseEntity.ok( RecipeMapper.toRecipeReadDto(recipe));
     }
@@ -89,7 +94,10 @@ public class RecipeProviderController implements RecipesApi {
 
     @Override
     public ResponseEntity<RecipeReadDto> getRecipeById(String id) {
-        Recipe recipe = this.recipesRepository.findById(new ObjectId(id)).get();
+        Recipe recipe = this.recipesRepository.findById(new ObjectId(id)).orElse(null);
+        if (recipe == null) {
+            return ResponseEntity.notFound().build();
+        }
         return ResponseEntity.ok(RecipeMapper.toRecipeReadDto(recipe));
     }
 

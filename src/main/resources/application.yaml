@@ -1,5 +1,3 @@
 spring:
-  data:
-    mongodb:
-      database: RecipesDatabase
-
+  mongodb:
+    uri: mongodb://mongodb:27017/RecipesDatabase

@@ -1,8 +1,23 @@
-version: '3.8'
 
 services:
+  recipe-provider:
+    build: .
+    container_name: recipe-provider
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      SPRING_MONGODB_URI: mongodb://mongodb:27017/RecipesDatabase
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - recipe-provider-network
+    restart: unless-stopped
+
   mongodb:
-    image: mongo:latest
+    image: mongo:8
     container_name: recipe-provider-mongodb
     ports:
       - "27017:27017"
@@ -14,10 +29,11 @@ services:
     networks:
       - recipe-provider-network
     healthcheck:
-      test: echo 'db.runCommand("ping").ok' | mongosh localhost/test --quiet
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 10s
 
 volumes:
   mongodb_data:
@@ -26,4 +42,3 @@ volumes:
 networks:
   recipe-provider-network:
     driver: bridge
-
