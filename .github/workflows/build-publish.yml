@@ -60,3 +60,23 @@ jobs:
           tags: |
             ${{ env.IMAGE_NAME }}:latest
             ${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+  deploy:
+    name: Deploy to STRATO
+    needs: build-and-push
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.STRATO_HOST }}
+          username: ${{ secrets.STRATO_USER }}
+          key: ${{ secrets.STRATO_SSH_KEY }}
+          port: ${{ secrets.STRATO_SSH_PORT }}
+          fingerprint: ${{ secrets.STRATO_HOST_FINGERPRINT }}
+          script: |
+            cd /opt/recipe-provider
+            docker compose pull recipe-provider
+            docker compose up -d --no-deps --force-recreate recipe-provider
+            docker compose ps
