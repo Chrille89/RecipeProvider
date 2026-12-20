@@ -50,7 +50,7 @@ jobs:
       # Set image name to lowercase to avoid issues with Docker tags
       - name: Set lowercase image name
         run: echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
-      
+
       # Docker Image erstellen und veröffentlichen
       - name: Build and Push
         uses: docker/build-push-action@v6
@@ -58,5 +58,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
