@@ -78,5 +78,5 @@ jobs:
           script: |
             cd /opt/recipe-provider
             docker compose pull recipe-provider
-            docker compose up -d --no-deps --force-recreate recipe-provider
+            docker compose up -d --no-deps --force-recreate
             docker compose ps
