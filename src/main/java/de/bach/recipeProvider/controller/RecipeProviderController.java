@@ -39,7 +39,7 @@ public class RecipeProviderController implements RecipesApi {
         this.openAiRecipeGeneratorService = openAiRecipeGeneratorService;
         this.recipesRepository = recipesRepository;
         List<Recipe> recipes = this.recipesRepository.findAll();
-        if(recipes.size() == 2) {
+        if(recipes.size() >= 2) {
             firstRecipe = RecipeMapper.toRecipeReadDto(recipes.get(0));
             secondRecipe = RecipeMapper.toRecipeReadDto(recipes.get(1));
         }
